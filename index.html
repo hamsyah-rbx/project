@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --fg: #f8f8fc;
+      --muted: #9b9bb0;
+      --accent-pink: #ff6b9d;
+      --accent-blue: #4facfe;
+      --accent-purple: #a855f7;
+      --card: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.08);
+      --glow-pink: rgba(255, 107, 157, 0.5);
+      --glow-blue: rgba(79, 172, 254, 0.5);
+      --ribbon-gold: #ffd700;
+      --ribbon-gold-light: #ffe566;
+      --ribbon-gold-dark: #cc9900;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 2rem;
+    }
+
+    .page-hidden {
+      display: none;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 40%, var(--glow-pink), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 60%, var(--glow-blue), transparent),
+        var(--bg);
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: floatParticle 15s linear infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+
+    /* Gift Box Styles */
+    .gift-container {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      z-index: 10;
+      margin-top: 1rem;
+    }
+
+    .gift-container:hover {
+      transform: scale(1.05);
+    }
+
+    .gift-container:hover .gift-lid-group {
+      transform: translateY(-6px) rotate(-2deg);
+    }
+
+    .gift-box {
+      width: 150px;
+      height: 145px;
+      position: relative;
+    }
+
+    .gift-body {
+      width: 130px;
+      height: 100px;
+      background: linear-gradient(145deg, #ff7eb3, var(--accent-pink), #ff4081);
+      border-radius: 10px;
+      position: absolute;
+      bottom: 0;
+      left: 10px;
+      box-shadow: 
+        0 15px 40px rgba(255, 107, 157, 0.4),
+        inset 0 -20px 35px rgba(0, 0, 0, 0.15),
+        inset 0 8px 20px rgba(255, 255, 255, 0.1);
+    }
+
+    .ribbon-vertical {
+      position: absolute;
+      width: 22px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, 
+        var(--ribbon-gold-dark) 0%, 
+        var(--ribbon-gold) 20%, 
+        var(--ribbon-gold-light) 50%, 
+        var(--ribbon-gold) 80%, 
+        var(--ribbon-gold-dark) 100%
+      );
+      box-shadow: 
+        -1px 0 5px rgba(0, 0, 0, 0.2),
+        1px 0 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .ribbon-vertical::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 3px;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    }
+
+    .ribbon-horizontal {
+      position: absolute;
+      width: 100%;
+      height: 22px;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, 
+        var(--ribbon-gold-dark) 0%, 
+        var(--ribbon-gold) 20%, 
+        var(--ribbon-gold-light) 50%, 
+        var(--ribbon-gold) 80%, 
+        var(--ribbon-gold-dark) 100%
+      );
+      box-shadow: 
+        0 -1px 5px rgba(0, 0, 0, 0.2),
+        0 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .ribbon-horizontal::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    }
+
+    .gift-lid-group {
+      position: absolute;
+      bottom: 100px;
+      left: 10px;
+      width: 130px;
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      transform-origin: center bottom;
+    }
+
+    .gift-lid {
+      width: 130px;
+      height: 35px;
+      background: linear-gradient(145deg, #ff9ec4, var(--accent-pink), #ff5c8a);
+      border-radius: 8px;
+      position: relative;
+      box-shadow: 
+        0 6px 18px rgba(255, 107, 157, 0.3),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.1),
+        inset 0 3px 10px rgba(255, 255, 255, 0.15);
+    }
+
+    .ribbon-lid {
+      position: absolute;
+      width: 22px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, 
+        var(--ribbon-gold-dark) 0%, 
+        var(--ribbon-gold) 20%, 
+        var(--ribbon-gold-light) 50%, 
+        var(--ribbon-gold) 80%, 
+        var(--ribbon-gold-dark) 100%
+      );
+      border-radius: 0 0 6px 6px;
+    }
+
+    .ribbon-lid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 3px;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    }
+
+    .bow-container {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 40px;
+    }
+
+    .bow-loop {
+      position: absolute;
+      width: 38px;
+      height: 30px;
+      background: linear-gradient(145deg, var(--ribbon-gold-light), var(--ribbon-gold), var(--ribbon-gold-dark));
+      border-radius: 50%;
+      top: 2px;
+      box-shadow: 
+        inset 2px 2px 6px rgba(255, 255, 255, 0.5),
+        inset -2px -2px 6px rgba(0, 0, 0, 0.2),
+        0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .bow-loop::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+    }
+
+    .bow-loop.left {
+      left: 2px;
+      transform: rotate(-25deg);
+    }
+
+    .bow-loop.right {
+      right: 2px;
+      transform: rotate(25deg);
+    }
+
+    .bow-center {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(145deg, var(--ribbon-gold-light), var(--ribbon-gold));
+      border-radius: 50%;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      box-shadow: 
+        inset 2px 2px 5px rgba(255, 255, 255, 0.5),
+        inset -2px -2px 5px rgba(0, 0, 0, 0.2),
+        0 2px 8px rgba(0, 0, 0, 0.2);
+      z-index: 5;
+    }
+
+    .gift-container.opening .gift-lid-group {
+      animation: openLidGroup 1.2s ease-out forwards;
+    }
+
+    .gift-container.opening .gift-body {
+      animation: boxGlow 1.2s ease-out forwards;
+    }
+
+    @keyframes openLidGroup {
+      0% { transform: translateY(0) rotate(0); }
+      30% { transform: translateY(-25px) rotate(-6deg); }
+      60% { transform: translateY(-100px) rotate(-30deg); }
+      100% { 
+        transform: translateY(-150px) rotate(-50deg) scale(0.3); 
+        opacity: 0;
+      }
+    }
+
+    @keyframes boxGlow {
+      0% { box-shadow: 0 15px 40px rgba(255, 107, 157, 0.4); }
+      50% { box-shadow: 0 15px 80px rgba(255, 107, 157, 0.8), 0 0 120px var(--glow-blue); }
+      100% { transform: scale(1.2); opacity: 0; }
+    }
+
+    .exploding-heart {
+      position: fixed;
+      animation: explodeHeart 1.5s ease-out forwards;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    @keyframes explodeHeart {
+      0% { transform: translate(0, 0) scale(0); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0; }
+    }
+
+    .page-transition {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 100;
+      transform: translateY(100%);
+      transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .page-transition.active { transform: translateY(0); }
+    .page-transition.exit { transform: translateY(-100%); }
+
+    .letter-container {
+      max-width: 700px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .letter-paper {
+      background: linear-gradient(180deg, rgba(255, 107, 157, 0.08), rgba(79, 172, 254, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+    }
+
+    .letter-paper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-blue), var(--accent-purple));
+    }
+
+    .letter-paper::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-blue));
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E") center/contain no-repeat;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E") center/contain no-repeat;
+      opacity: 0.3;
+    }
+
+    /* Music Player */
+    .music-player {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .album-art {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .music-details h4 { font-weight: 600; margin-bottom: 0.25rem; }
+    .music-details p { font-size: 0.875rem; color: var(--muted); }
+
+    .progress-container {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-blue));
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .control-btn {
+      background: none;
+      border: none;
+      color: var(--fg);
+      cursor: pointer;
+      padding: 0.5rem;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .control-btn:hover { color: var(--accent-pink); transform: scale(1.1); }
+
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-blue));
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px var(--glow-pink);
+    }
+
+    .play-btn:hover { transform: scale(1.1); box-shadow: 0 6px 30px var(--glow-pink); }
+    .play-btn:active { transform: scale(0.95); }
+
+    .sound-waves {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 20px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      background: linear-gradient(180deg, var(--accent-pink), var(--accent-blue));
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .playing .wave-bar { animation: waveAnim 0.5s ease-in-out infinite alternate; }
+    .wave-bar:nth-child(1) { animation-delay: 0s; }
+    .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+
+    @keyframes waveAnim {
+      0% { height: 8px; }
+      100% { height: 24px; }
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-blue));
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 30px var(--glow-pink);
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 40px var(--glow-pink); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      opacity: 0.6;
+      animation: floatUp 10s ease-in-out infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    .birthday-content { text-align: center; }
+
+    .glow-text {
+      text-shadow: 0 0 20px var(--glow-pink), 0 0 40px var(--glow-blue);
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .float { animation: float 4s ease-in-out infinite; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .flame {
+      animation: flicker 0.3s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+    }
+
+    @keyframes flicker {
+      0% { transform: scaleY(1) scaleX(1); }
+      100% { transform: scaleY(1.1) scaleX(0.9); }
+    }
+
+    @media (max-width: 640px) {
+      .gift-box { width: 130px; height: 125px; }
+      .gift-body { width: 110px; height: 85px; left: 10px; }
+      .gift-lid-group { width: 110px; bottom: 85px; left: 10px; }
+      .gift-lid { width: 110px; height: 30px; }
+      .bow-container { width: 70px; height: 35px; top: -28px; }
+      .bow-loop { width: 32px; height: 26px; }
+      .bow-center { width: 18px; height: 18px; }
+      .ribbon-vertical, .ribbon-horizontal, .ribbon-lid { width: 18px; height: 18px; }
+      .letter-paper { padding: 2rem 1.5rem; }
+      .album-art { width: 50px; height: 50px; }
+    }
+
+    /* Word Search Game Styles */
+    .word-search-container {
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .word-search-title {
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--accent-pink);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .word-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+    
+    .grid-row {
+      display: flex;
+      gap: 0.3rem;
+      justify-content: center;
+    }
+
+    .letter-cell {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--fg);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      border: 2px solid transparent;
+    }
+
+    .letter-cell:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.1);
+    }
+
+    .letter-cell.selected {
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-blue));
+      border-color: white;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px var(--glow-pink);
+    }
+
+    .letter-cell.found {
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      border-color: white;
+      animation: foundPulse 0.5s ease;
+    }
+
+    @keyframes foundPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .hint-buttons {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .hint-btn {
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      border: 2px solid var(--accent-pink);
+      background: rgba(255, 107, 157, 0.1);
+      color: var(--accent-pink);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .hint-btn:hover {
+      background: var(--accent-pink);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .hint-btn.found {
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      border-color: #22c55e;
+      color: white;
+      cursor: default;
+    }
+
+    .pov-message {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .word-grid {
+        gap: 0.2rem;
+        padding: 1rem;
+      }
+      
+      .grid-row {
+        gap: 0.2rem;
+      }
+      
+      .letter-cell {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.85rem;
+      }
+      
+      .word-search-title {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="particles" id="particles"></div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+  <div class="page-transition" id="pageTransition"></div>
+
+  <!-- PAGE 0: Word Search Game -->
+  <section class="page" id="page0">
+    <div class="word-search-container">
+      <h2 class="word-search-title">Find the magic words first...</h2>
+      
+      <div class="word-grid" id="wordGrid"></div>
+      
+      <div class="hint-buttons">
+        <button class="hint-btn" id="hintHappy">HAPPY</button>
+        <button class="hint-btn" id="hintBirthday">BIRTHDAY</button>
+        <button class="hint-btn" id="hintMary">MARY</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 1: Gift Box -->
+  <section class="page page-hidden" id="page1">
+    <p class="text-lg md:text-xl mb-8 tracking-widest uppercase text-center" style="color: var(--accent-pink); position: relative; z-index: 10;">
+      A Special Gift For You
+    </p>
+
+    <div class="gift-container" id="giftBox" onclick="openGift()">
+      <div class="gift-box">
+        <div class="gift-body">
+          <div class="ribbon-vertical"></div>
+          <div class="ribbon-horizontal"></div>
+        </div>
+        
+        <div class="gift-lid-group">
+          <div class="gift-lid">
+            <div class="ribbon-lid"></div>
+          </div>
+          
+          <div class="bow-container">
+            <div class="bow-loop left"></div>
+            <div class="bow-loop right"></div>
+            <div class="bow-center"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-8 text-lg" style="color: var(--fg); position: relative; z-index: 10;">
+      Tap the gift to open
+    </p>
+  </section>
+
+  <!-- PAGE 2: Letter with Music -->
+  <section class="page page-hidden" id="page2">
+    <div class="letter-container">
+      <div class="letter-paper">
+        <h2 class="font-display text-2xl md:text-3xl font-bold mb-6 text-center" style="color: var(--accent-pink);">
+          To My Special Person
+        </h2>
+        
+        <div class="space-y-4 text-base md:text-lg leading-relaxed" style="color: var(--fg);">
+          <p>Every moment with you feels like a beautiful dream that I never want to wake up from. You've taught me what true love really means - patience, kindness, and endless support.</p>
+          
+          <p>This year, I wish you all the happiness your heart can hold, all the adventures your soul seeks, and all the love you so richly deserve. You deserve the world and more.</p>
+          
+          <p class="pt-4">Happy Birthday, my love. May all your dreams come true.</p>
+          
+          <p class="pt-4 font-semibold" style="color: var(--accent-pink);">With all my heart,</p>
+          <p class="font-semibold" style="color: var(--accent-blue);">Your Someone Special</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Audio Element -->
+  <!-- CARA PAKAI:
+       1. FILE LOKAL: Taruh file MP3 di folder yang sama, ganti "birthday.mp3" dengan nama file kamu
+       2. ONLINE: Gunakan link dari hosting seperti:
+          - Dropbox: Ganti akhiran "dl=0" jadi "dl=1"
+          - GitHub: Upload ke repo, copy "raw" URL
+          - Google Drive: Tidak recommended (sering error CORS)
+  -->
+  <audio id="birthdayAudio" preload="auto" controls style="display:none;">
+    <source src="birthday.mp3" type="audio/mpeg">
+    <!-- Backup: kalau pakai link online, uncomment baris di bawah dan comment baris di atas -->
+    <!-- <source src="LINK_ONLINE_KAMU" type="audio/mpeg"> -->
+  </audio>
+
+  <script>
+    let isPlaying = false;
+    let audio = null;
+    const pages = { page0: null, page1: null, page2: null };
+    
+    // Word Search Game Variables
+    const gridSize = 10;
+    const words = [
+      { word: 'HAPPY', found: false },
+      { word: 'BIRTHDAY', found: false },
+      { word: 'MARY', found: false }
+    ];
+    let selectedCells = [];
+    let currentWord = '';
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      pages.page0 = document.getElementById('page0');
+      pages.page1 = document.getElementById('page1');
+      pages.page2 = document.getElementById('page2');
+      audio = document.getElementById('birthdayAudio');
+      
+      createParticles();
+      createFloatingHearts();
+      initWordSearch();
+      
+      if (audio) {
+        audio.addEventListener('timeupdate', updateProgress);
+        audio.addEventListener('loadedmetadata', updateDuration);
+        audio.addEventListener('ended', function() {
+          isPlaying = false;
+          updatePlayButton();
+        });
+      }
+    });
+
+    // Word Search Game Functions
+    function initWordSearch() {
+      // Heart-shaped grid layout with proper alignment
+      // Row structure: [letter, colPosition] where colPosition aligns with row 1 (BIRTHDAY = cols 0-7)
+      const grid = [
+        {letters: [{letter: 'T', col: 1}, {letter: 'W', col: 2}, {letter: 'M', col: 5}, {letter: 'X', col: 6}], size: 8},  // Row 0: 4 letters aligned
+        {letters: ['X', 'J', 'V', 'M', 'K', 'L', 'R', 'C'], size: 8},  // Row 1: 8 letters
+        {letters: ['H', 'A', 'P', 'P', 'Y', 'I', 'V', 'M', 'H', 'A'], size: 10},  // Row 2: 10 letters - HAPPY pojok kiri
+        {letters: ['N', 'C', 'X', 'Z', 'U', 'O', 'P', 'G', 'D', 'C'], size: 10},  // Row 3: 10 letters
+        {letters: ['D', 'X', 'B', 'I', 'R', 'T', 'H', 'D', 'A', 'Y'], size: 10},  // Row 4: 10 letters - BIRTHDAY pojok kanan
+        {letters: ['X', 'J', 'Z', 'V', 'K', 'L', 'Y', 'S'], size: 8},  // Row 5: 8 letters
+        {letters: ['E', 'M', 'A', 'R', 'Y', 'W'], size: 6},  // Row 6: 6 letters - MARY tengah
+        {letters: ['M', 'G', 'P', 'K'], size: 4},  // Row 7: 4 letters
+        {letters: ['D', 'K'], size: 2}  // Row 8: 2 letters (point of heart)
+      ];
+      
+      const wordGridEl = document.getElementById('wordGrid');
+      wordGridEl.innerHTML = '';
+      
+      let cellIndex = 0;
+      for (let i = 0; i < grid.length; i++) {
+        const row = document.createElement('div');
+        row.className = 'grid-row';
+        
+        const rowData = grid[i];
+        
+        // Special handling for row 0 with specific column positions
+        if (i === 0 && Array.isArray(rowData.letters) && rowData.letters[0].col !== undefined) {
+          // Create row with invisible placeholders
+          for (let j = 0; j < rowData.size; j++) {
+            const letterObj = rowData.letters.find(l => l.col === j);
+            
+            if (letterObj) {
+              // Visible letter cell
+              const cell = document.createElement('div');
+              cell.className = 'letter-cell';
+              cell.textContent = letterObj.letter;
+              cell.dataset.row = i;
+              cell.dataset.col = j;
+              cell.dataset.letter = letterObj.letter;
+              cell.dataset.index = cellIndex;
+              
+              // Add drag/swipe event listeners
+              cell.addEventListener('mousedown', () => handleCellClick(cell, i, j));
+              cell.addEventListener('mouseenter', () => handleCellEnter(cell, i, j));
+              cell.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                handleCellClick(cell, i, j);
+              });
+              cell.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const element = document.elementFromPoint(touch.clientX, touch.clientY);
+                if (element && element.classList.contains('letter-cell')) {
+                  const row = parseInt(element.dataset.row);
+                  const col = parseInt(element.dataset.col);
+                  handleCellEnter(element, row, col);
+                }
+              });
+              
+              row.appendChild(cell);
+              cellIndex++;
+            } else {
+              // Invisible placeholder
+              const cell = document.createElement('div');
+              cell.className = 'letter-cell';
+              cell.style.opacity = '0';
+              cell.style.pointerEvents = 'none';
+              row.appendChild(cell);
+            }
+          }
+        } else {
+          // Normal rows
+          for (let j = 0; j < rowData.letters.length; j++) {
+            const cell = document.createElement('div');
+            cell.className = 'letter-cell';
+            cell.textContent = rowData.letters[j];
+            cell.dataset.row = i;
+            cell.dataset.col = j;
+            cell.dataset.letter = rowData.letters[j];
+            cell.dataset.index = cellIndex;
+            
+            // Add drag/swipe event listeners
+            cell.addEventListener('mousedown', () => handleCellClick(cell, i, j));
+            cell.addEventListener('mouseenter', () => handleCellEnter(cell, i, j));
+            cell.addEventListener('touchstart', (e) => {
+              e.preventDefault();
+              handleCellClick(cell, i, j);
+            });
+            cell.addEventListener('touchmove', (e) => {
+              e.preventDefault();
+              const touch = e.touches[0];
+              const element = document.elementFromPoint(touch.clientX, touch.clientY);
+              if (element && element.classList.contains('letter-cell')) {
+                const row = parseInt(element.dataset.row);
+                const col = parseInt(element.dataset.col);
+                handleCellEnter(element, row, col);
+              }
+            });
+            
+            row.appendChild(cell);
+            cellIndex++;
+          }
+        }
+        
+        wordGridEl.appendChild(row);
+      }
+      
+      // Add global mouse/touch end listeners
+      document.addEventListener('mouseup', handleDragEnd);
+      document.addEventListener('touchend', handleDragEnd);
+      
+      // Hint button listeners
+      document.getElementById('hintHappy').addEventListener('click', () => showHint('HAPPY'));
+      document.getElementById('hintBirthday').addEventListener('click', () => showHint('BIRTHDAY'));
+      document.getElementById('hintMary').addEventListener('click', () => showHint('MARY'));
+    }
+    
+    // Drag/Swipe functionality variables
+    let isDragging = false;
+    
+    function handleCellClick(cell, row, col) {
+      if (cell.classList.contains('found')) return;
+      
+      // Start dragging
+      if (!isDragging) {
+        isDragging = true;
+        resetSelection();
+        selectCell(cell, row, col);
+      }
+    }
+    
+    function handleCellEnter(cell, row, col) {
+      if (isDragging && !cell.classList.contains('found')) {
+        selectCell(cell, row, col);
+      }
+    }
+    
+    function handleDragEnd() {
+      if (isDragging) {
+        isDragging = false;
+        checkWord();
+      }
+    }
+    
+    function selectCell(cell, row, col) {
+      // Don't re-select if already selected
+      if (cell.classList.contains('selected')) return;
+      
+      cell.classList.add('selected');
+      selectedCells.push({ cell, row, col, letter: cell.dataset.letter });
+      currentWord += cell.dataset.letter;
+    }
+    
+    function checkWord() {
+      for (let wordObj of words) {
+        if (wordObj.word === currentWord && !wordObj.found) {
+          // Found a word!
+          wordObj.found = true;
+          
+          // Mark cells as found
+          selectedCells.forEach(({cell}) => {
+            cell.classList.remove('selected');
+            cell.classList.add('found');
+          });
+          
+          // Update hint button
+          const hintBtn = document.getElementById('hint' + wordObj.word.charAt(0).toUpperCase() + wordObj.word.slice(1).toLowerCase());
+          if (hintBtn) {
+            hintBtn.classList.add('found');
+          }
+          
+          // Clear selection
+          selectedCells = [];
+          currentWord = '';
+          
+          // Check if all words found
+          if (words.every(w => w.found)) {
+            setTimeout(() => {
+              transitionToPage('page1');
+            }, 1000);
+          }
+          
+          return;
+        }
+      }
+      
+      // If word is too long or doesn't match, reset
+      const maxLength = Math.max(...words.map(w => w.word.length));
+      if (currentWord.length >= maxLength) {
+        resetSelection();
+      }
+    }
+    
+    function resetSelection() {
+      selectedCells.forEach(({cell}) => {
+        if (!cell.classList.contains('found')) {
+          cell.classList.remove('selected');
+        }
+      });
+      selectedCells = [];
+      currentWord = '';
+    }
+    
+    function showHint(word) {
+      const wordObj = words.find(w => w.word === word);
+      if (wordObj && wordObj.found) return;
+      
+      // Positions of words in heart-shaped grid
+      const positions = {
+        'HAPPY': [{row: 2, col: 0}, {row: 2, col: 1}, {row: 2, col: 2}, {row: 2, col: 3}, {row: 2, col: 4}],
+        'BIRTHDAY': [{row: 4, col: 2}, {row: 4, col: 3}, {row: 4, col: 4}, {row: 4, col: 5}, {row: 4, col: 6}, {row: 4, col: 7}, {row: 4, col: 8}, {row: 4, col: 9}],
+        'MARY': [{row: 6, col: 1}, {row: 6, col: 2}, {row: 6, col: 3}, {row: 6, col: 4}]
+      };
+      
+      if (positions[word]) {
+        positions[word].forEach(pos => {
+          const cells = document.querySelectorAll('.letter-cell');
+          const cell = Array.from(cells).find(c => 
+            parseInt(c.dataset.row) === pos.row && parseInt(c.dataset.col) === pos.col
+          );
+          if (cell && !cell.classList.contains('found')) {
+            cell.style.animation = 'foundPulse 0.5s ease';
+            setTimeout(() => {
+              cell.style.animation = '';
+            }, 500);
+          }
+        });
+      }
+    }
+
+    function createParticles() {
+      const container = document.getElementById('particles');
+      if (!container) return;
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        container.appendChild(particle);
+      }
+    }
+
+    function createFloatingHearts() {
+      const container = document.getElementById('floatingHearts');
+      if (!container) return;
+      const colors = ['#ff6b9d', '#4facfe', '#a855f7', '#ff85a2'];
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.innerHTML = '<svg width="' + (Math.random() * 20 + 15) + '" height="' + (Math.random() * 20 + 15) + '" viewBox="0 0 24 24" fill="' + colors[Math.floor(Math.random() * colors.length)] + '"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 10 + 's';
+        heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+        container.appendChild(heart);
+      }
+    }
+
+    function openGift() {
+      const giftBox = document.getElementById('giftBox');
+      if (!giftBox || giftBox.classList.contains('opening')) return;
+      giftBox.classList.add('opening');
+      createHeartExplosion();
+      setTimeout(function() { transitionToPage('page2'); }, 1400);
+    }
+
+    function createHeartExplosion() {
+      const giftBox = document.getElementById('giftBox');
+      if (!giftBox) return;
+      const rect = giftBox.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const colors = ['#ff6b9d', '#4facfe', '#a855f7', '#ffd700', '#ff85a2'];
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'exploding-heart';
+        heart.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="' + colors[Math.floor(Math.random() * colors.length)] + '"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+        const angle = (Math.PI * 2 / 25) * i;
+        const distance = 150 + Math.random() * 100;
+        heart.style.cssText = 'left:' + centerX + 'px;top:' + centerY + 'px;--tx:' + (Math.cos(angle) * distance) + 'px;--ty:' + (Math.sin(angle) * distance) + 'px;';
+        document.body.appendChild(heart);
+        setTimeout(function() { heart.remove(); }, 1500);
+      }
+    }
+
+    function transitionToPage(targetId) {
+      const transition = document.getElementById('pageTransition');
+      if (!transition) return;
+      transition.classList.add('active');
+      setTimeout(function() {
+        Object.values(pages).forEach(function(page) { if (page) page.classList.add('page-hidden'); });
+        const targetPage = document.getElementById(targetId);
+        if (targetPage) targetPage.classList.remove('page-hidden');
+        transition.classList.remove('active');
+        transition.classList.add('exit');
+        setTimeout(function() { transition.classList.remove('exit'); }, 800);
+        
+        // Auto-play music when entering page 2
+        if (targetId === 'page2' && audio) {
+          setTimeout(function() {
+            audio.play().catch(function(e) { console.log('Autoplay error:', e); });
+            isPlaying = true;
+            updatePlayButton();
+          }, 1000);
+        }
+      }, 800);
+    }
+
+    function goToBirthday() {
+      transitionToPage('page3');
+      createConfetti();
+    }
+
+    function togglePlay() {
+      if (!audio) return;
+      if (isPlaying) { audio.pause(); } else { audio.play().catch(function(e) { console.log('Play error:', e); }); }
+      isPlaying = !isPlaying;
+      updatePlayButton();
+    }
+
+    function updatePlayButton() {
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const soundWaves = document.getElementById('soundWaves');
+      if (playIcon && pauseIcon) {
+        if (isPlaying) { playIcon.style.display = 'none'; pauseIcon.style.display = 'block'; }
+        else { playIcon.style.display = 'block'; pauseIcon.style.display = 'none'; }
+      }
+      if (soundWaves) {
+        if (isPlaying) { soundWaves.classList.add('playing'); } else { soundWaves.classList.remove('playing'); }
+      }
+    }
+
+    function updateProgress() {
+      if (!audio) return;
+      const progressBar = document.getElementById('progressBar');
+      const currentTimeEl = document.getElementById('currentTime');
+      if (progressBar && audio.duration) { progressBar.style.width = ((audio.currentTime / audio.duration) * 100) + '%'; }
+      if (currentTimeEl) { currentTimeEl.textContent = formatTime(audio.currentTime); }
+    }
+
+    function updateDuration() {
+      const durationEl = document.getElementById('duration');
+      if (durationEl && audio && audio.duration) { durationEl.textContent = formatTime(audio.duration); }
+    }
+
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return mins + ':' + (secs < 10 ? '0' : '') + secs;
+    }
+
+    function seekAudio(e) {
+      if (!audio || !audio.duration) return;
+      const container = document.getElementById('progressContainer');
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+    }
+
+    function restartAudio() {
+      if (!audio) return;
+      audio.currentTime = 0;
+      if (!isPlaying) { audio.play().catch(function(e) { console.log('Play error:', e); }); isPlaying = true; updatePlayButton(); }
+    }
+
+    function setVolume() {
+      if (!audio) return;
+      audio.volume = audio.volume === 1 ? 0.5 : audio.volume === 0.5 ? 0.2 : 1;
+    }
+
+    function celebrate() {
+      createConfetti();
+      setTimeout(createConfetti, 300);
+      setTimeout(createConfetti, 600);
+    }
+
+    function createConfetti() {
+      const colors = ['#ff6b9d', '#4facfe', '#a855f7', '#ffd700', '#ff85a2', '#70c4ff'];
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.cssText = 'left:50%;top:50%;width:' + (Math.random() * 10 + 5) + 'px;height:' + (Math.random() * 10 + 5) + 'px;background:' + colors[Math.floor(Math.random() * colors.length)] + ';border-radius:' + (Math.random() > 0.5 ? '50%' : '0') + ';';
+        document.body.appendChild(confetti);
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 400 + 200;
+        const vx = Math.cos(angle) * velocity;
+        const vy = Math.sin(angle) * velocity;
+        let x = window.innerWidth / 2;
+        let y = window.innerHeight / 2;
+        let opacity = 1;
+        let rotation = 0;
+        const animate = function() {
+          x += vx * 0.016;
+          y += vy * 0.016 + 3;
+          opacity -= 0.015;
+          rotation += 8;
+          confetti.style.transform = 'translate(' + (x - window.innerWidth/2) + 'px, ' + (y - window.innerHeight/2) + 'px) rotate(' + rotation + 'deg)';
+          confetti.style.opacity = Math.max(0, opacity);
+          if (opacity > 0) { requestAnimationFrame(animate); } else { confetti.remove(); }
+        };
+        requestAnimationFrame(animate);
+      }
+    }
+  </script>
+</body>
+</html>
