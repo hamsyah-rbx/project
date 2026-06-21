@@ -45,12 +45,23 @@
 
     .page {
       min-height: 100vh;
+      min-height: 100dvh; /* Dynamic viewport height for mobile */
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       padding: 2rem;
+    }
+    
+    /* Ensure safe area on mobile devices with notches */
+    @supports (padding: max(0px)) {
+      .page {
+        padding-left: max(2rem, env(safe-area-inset-left));
+        padding-right: max(2rem, env(safe-area-inset-right));
+        padding-top: max(2rem, env(safe-area-inset-top));
+        padding-bottom: max(2rem, env(safe-area-inset-bottom));
+      }
     }
 
     .page-hidden {
@@ -556,7 +567,12 @@
       100% { transform: scaleY(1.1) scaleX(0.9); }
     }
 
+    /* Mobile optimization for all screen sizes */
     @media (max-width: 640px) {
+      .page {
+        padding: 1rem;
+      }
+      
       .gift-box { width: 130px; height: 125px; }
       .gift-body { width: 110px; height: 85px; left: 10px; }
       .gift-lid-group { width: 110px; bottom: 85px; left: 10px; }
@@ -564,9 +580,74 @@
       .bow-container { width: 70px; height: 35px; top: -28px; }
       .bow-loop { width: 32px; height: 26px; }
       .bow-center { width: 18px; height: 18px; }
-      .ribbon-vertical, .ribbon-horizontal, .ribbon-lid { width: 18px; height: 18px; }
+      
+      /* Fix ribbon dimensions for mobile */
+      .ribbon-vertical { width: 18px; }
+      .ribbon-horizontal { height: 18px; }
+      .ribbon-lid { width: 18px; }
+      
       .letter-paper { padding: 2rem 1.5rem; }
       .album-art { width: 50px; height: 50px; }
+    }
+    
+    /* Extra small phones (320px - 375px) */
+    @media (max-width: 375px) {
+      .page {
+        padding: 0.75rem;
+      }
+      
+      .word-search-title {
+        font-size: 1.1rem;
+      }
+      
+      .letter-paper {
+        padding: 1.5rem 1rem;
+      }
+      
+      .letter-paper h2 {
+        font-size: 1.5rem !important;
+      }
+      
+      .letter-paper p {
+        font-size: 0.9rem !important;
+      }
+      
+      .gift-box { width: 110px; height: 110px; }
+      .gift-body { width: 95px; height: 75px; left: 7.5px; }
+      .gift-lid-group { width: 95px; bottom: 75px; left: 7.5px; }
+      .gift-lid { width: 95px; height: 28px; }
+      .bow-container { width: 60px; height: 30px; top: -24px; }
+      .bow-loop { width: 28px; height: 22px; }
+      .bow-center { width: 16px; height: 16px; }
+      
+      /* Smaller ribbons for extra small screens */
+      .ribbon-vertical { width: 16px; }
+      .ribbon-horizontal { height: 16px; }
+      .ribbon-lid { width: 16px; }
+    }
+    
+    /* Landscape mode on mobile */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .page {
+        padding: 1rem;
+        min-height: 100vh;
+      }
+      
+      .word-search-title {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+      }
+      
+      .word-grid {
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      
+      .letter-paper {
+        padding: 1.5rem 1rem;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
     }
 
     /* Word Search Game Styles */
@@ -707,7 +788,69 @@
         font-size: 1.2rem;
       }
     }
+    
+    /* Very small screens */
+    @media (max-width: 360px) {
+      .word-grid {
+        gap: 0.15rem;
+        padding: 0.75rem;
+      }
+      
+      .grid-row {
+        gap: 0.15rem;
+      }
+      
+      .letter-cell {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 0.75rem;
+      }
+      
+      .hint-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.85rem;
+      }
+    }
 
+    /* Touch device optimizations */
+    @media (hover: none) and (pointer: coarse) {
+      .gift-container:hover {
+        transform: none;
+      }
+      
+      .gift-container:active {
+        transform: scale(0.95);
+      }
+      
+      .letter-cell:hover {
+        background: rgba(255, 255, 255, 0.05);
+        transform: none;
+      }
+      
+      .hint-btn:hover {
+        background: rgba(255, 107, 157, 0.1);
+        color: var(--accent-pink);
+        transform: none;
+      }
+      
+      .hint-btn:active {
+        background: var(--accent-pink);
+        color: white;
+      }
+      
+      .control-btn:hover {
+        color: var(--fg);
+        transform: none;
+      }
+    }
+    
+    /* Prevent zoom on input focus (iOS Safari) */
+    @media (max-width: 640px) {
+      input, select, textarea, button {
+        font-size: 16px !important;
+      }
+    }
+    
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -833,6 +976,7 @@
       initWordSearch();
       
       if (audio) {
+        audio.volume = 0.3; // Set volume to 30% (lebih pelan)
         audio.addEventListener('timeupdate', updateProgress);
         audio.addEventListener('loadedmetadata', updateDuration);
         audio.addEventListener('ended', function() {
